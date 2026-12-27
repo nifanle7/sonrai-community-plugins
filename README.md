@@ -12,8 +12,7 @@
 ## 部署接入
 
 ```sh
-SONRAI_PLUGIN_COMMUNITY_INDEX_URL=https://cdn.jsdelivr.net/gh/nifanle7/sonrai-community-plugins@main/community.json
-# 或直连 raw：https://raw.githubusercontent.com/nifanle7/sonrai-community-plugins/main/community.json
+SONRAI_PLUGIN_COMMUNITY_INDEX_URL=https://raw.githubusercontent.com/nifanle7/sonrai-community-plugins/main/community.json
 ```
 
 留空时不显示社区分区；离线时服务端自动回退到已缓存索引或内嵌官方索引。
