@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Sonrai 社区插件索引。插件源码与 Release 托管在各自 GitHub 仓库；本库只收录经清单/sha256 校验的条目，部署时通过 SONRAI_PLUGIN_COMMUNITY_INDEX_URL 加载。",
+  "plugins": []
+}

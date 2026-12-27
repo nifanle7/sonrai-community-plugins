@@ -1,0 +1,32 @@
+# 社区索引库 CI 示例：校验索引格式 + 下载每个 zip 核对 sha256。
+# 推送到独立仓库 plugins 分支时可直接作为 .github/workflows/validate.yml 使用。
+name: Validate community plugin index
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate schema and entries
+        run: node scripts/check-community-index.mjs community.json
+      - name: Verify release zip sha256
+        run: |
+          node -e '
+            const fs=require("fs"), cp=require("child_process"), crypto=require("crypto");
+            const idx=JSON.parse(fs.readFileSync("community.json","utf8"));
+            for (const e of idx.plugins) {
+              const tmp="/tmp/"+e.id+"-"+e.version+".zip";
+              cp.execFileSync("curl",["-fsSL","--max-time","120","-o",tmp,e.url]);
+              const sum=crypto.createHash("sha256").update(fs.readFileSync(tmp)).digest("hex");
+              if (sum!==e.sha256) { console.error(e.id+": sha256 mismatch "+sum); process.exit(1); }
+              console.log("OK",e.id,e.version,sum);
+            }
+          '
